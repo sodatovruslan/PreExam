@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library</title>
+</head>
+<body>
+    <h1>Books</h1>
+    <a href="{% url 'create_book' %}">AddBook</a>
+    {% for book in books %}
+    <div>
+		  {% if book.photo %}
+    <img src="{{ book.photo.url }}" style='width: 200PX;'>
+        {% endif %}
+        <p>Title: {{ book.title }}</p>
+        <p>Author: {{ book.author }}</p>
+        <p>Price: {{ book.price }}</p>
+        <p>Quantity: {{ book.quantity }}</p>
+        <a href="{% url 'update_book' book.pk %}">Update</a>
+        <a href="{% url 'delete_book' book.pk %}">Delete</a>
+    </div>
+    <hr>
+    {% empty %}
+    <p>No books found.</p>
+    {% endfor %}
+</body>
+</html>

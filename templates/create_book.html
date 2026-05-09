@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Book</title>
+</head>
+<body>
+<form action="{% url 'create_book' %}" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label>Title</label>
+    <input type="text" name="title">
+    <label>Author</label>
+    <input type="text" name="author">
+    <label>Price</label>
+    <input type="number" name="price">
+    <label>Quantity</label>
+    <input type="number" name="quantity">
+    <label>Photo</label>
+    <input type="file" name="photo">
+    <button type="submit">Save</button>
+</form>
+</body>
+</html>

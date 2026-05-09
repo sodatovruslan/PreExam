@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Book</title>
+</head>
+<body>
+  <form action="{% url 'update_book' books.pk %}" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label>Title</label>
+    <input type="text" name="title" value="{{ books.title }}">
+    <label>Author</label>
+    <input type="text" name="author" value="{{ books.author }}">
+    <label>Price</label>
+    <input type="number" name="price" value="{{ books.price }}">
+    <label>Quantity</label>
+    <input type="number" name="quantity" value="{{ books.quantity }}">
+    <label>Photo</label>
+    {% if books.photo %}
+    <img src="{{ books.photo.url }}" style='width:200px'>
+    {% endif %}
+    <input type="file" name="photo">
+    <button type="submit">Save</button>
+</form>
+</body>
+</html>
